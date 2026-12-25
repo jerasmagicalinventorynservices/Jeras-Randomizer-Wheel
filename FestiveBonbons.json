@@ -1,5 +1,6 @@
 {
   "name": "Festive Bonbons",
+  "popupHeading": "Experience the Following:",
   "wheels": [
     {
       "name": "Festive Bonbons",
@@ -26,7 +27,7 @@
             },
             {
               "type": "popup",
-              "text": "Naughty Naughty, and Oh So Sweet. Just like you, a Perfect Festive Treat~"
+              "text": "*Naughty Naughty, but Oh So Sweet. Just like you, a Perfect Festive Treat~* \\n Feel your mood growing more Festive as you become So Sweet & Sexy and So Very, Very Naughty.  \\n \\n"
             }
           ]
         },
@@ -48,6 +49,7 @@
       "spins": 1,
       "duration": 1,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "Transformation",
@@ -132,6 +134,11 @@
               "text": "Your mind is modified to make you believe you are"
             }
           ]
+        },
+        {
+          "label": "Visitor",
+          "weight": 0.01,
+          "color": "#8e6bbf"
         }
       ]
     },
@@ -140,6 +147,7 @@
       "spins": 1,
       "duration": 1,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "Body Mod",
@@ -173,6 +181,31 @@
               "text": "Your body shivers with pleasure as it slowly transforms into that of a were"
             }
           ]
+        },
+        {
+          "label": "Body Swap",
+          "weight": 1,
+          "color": "#e9c46a",
+          "actions": [
+            {
+              "type": "remove",
+              "target": [
+                "Jera",
+                "Alpha"
+              ],
+              "until": "next",
+              "wheel": "People"
+            },
+            {
+              "type": "spin",
+              "wheel": "People",
+              "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Your body is transformed into that of"
+            }
+          ]
         }
       ]
     },
@@ -181,6 +214,7 @@
       "spins": 1,
       "duration": 1,
       "hidden": true,
+      "repeat": 3,
       "segments": [
         {
           "label": "Sexy",
@@ -281,6 +315,7 @@
       "spins": 1,
       "duration": 1,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "Pink Lust",
@@ -332,13 +367,13 @@
           "color": "#4d908e",
           "actions": [
             {
-              "type": "popup",
-              "text": "The Gift that keeps on giving. Twice as Festive, Twice as Sweet. Making you a Perfect Holiday Treat"
-            },
-            {
               "type": "spin",
               "wheel": "Festive Bonbons",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "The Gift that keeps on giving. Twice as Festive, Twice as Sweet. Making you a Perfect Holiday Treat \\n"
             }
           ]
         },
@@ -380,18 +415,15 @@
     {
       "name": "Wildcard",
       "spins": 1,
-      "duration": 0,
+      "duration": 0.5,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "Extra Naughty",
           "weight": 1,
           "color": "#e76f51",
           "actions": [
-            {
-              "type": "popup",
-              "text": "The more you suck, the Naughtier you feel"
-            },
             {
               "type": "remove",
               "target": "Character Break",
@@ -402,6 +434,10 @@
               "type": "spin",
               "wheel": "Naughty",
               "count": 2
+            },
+            {
+              "type": "popup",
+              "text": "The more you suck, the Naughtier you feel"
             }
           ]
         },
@@ -450,12 +486,39 @@
       "spins": 1,
       "duration": 1,
       "hidden": true,
+      "repeat": 2,
       "segments": [
+        {
+          "label": "Person",
+          "weight": 1,
+          "color": "#e76f51",
+          "actions": [
+            {
+              "type": "remove",
+              "target": [
+                "Jera",
+                "Alpha"
+              ],
+              "until": "next",
+              "wheel": "People"
+            },
+            {
+              "type": "spin",
+              "wheel": "People",
+              "count": 1
+            }
+          ]
+        },
         {
           "label": "Profession",
           "weight": 1,
           "color": "#f4a261",
           "actions": [
+            {
+              "type": "spin",
+              "wheel": "Profession",
+              "count": 1
+            },
             {
               "type": "popup",
               "text": "a"
@@ -485,8 +548,9 @@
     {
       "name": "Enslaver Count",
       "spins": 1,
-      "duration": 0,
+      "duration": 0.5,
       "hidden": true,
+      "repeat": 2,
       "divider": " ",
       "segments": [
         {
@@ -518,7 +582,7 @@
           "actions": [
             {
               "type": "remove",
-              "target": "self",
+              "target": ".",
               "until": "next",
               "wheel": "Plural"
             },
@@ -540,7 +604,7 @@
           "actions": [
             {
               "type": "remove",
-              "target": "self",
+              "target": ".",
               "until": "next",
               "wheel": "Plural"
             },
@@ -562,7 +626,7 @@
           "actions": [
             {
               "type": "remove",
-              "target": "self",
+              "target": ".",
               "until": "next",
               "wheel": "Plural"
             },
@@ -584,7 +648,7 @@
           "actions": [
             {
               "type": "remove",
-              "target": "self",
+              "target": ".",
               "until": "next",
               "wheel": "Plural"
             },
@@ -606,6 +670,7 @@
       "spins": 1,
       "duration": 2,
       "hidden": true,
+      "repeat": 2,
       "divider": " ",
       "segments": [
         {
@@ -629,7 +694,8 @@
               "type": "remove",
               "target": [
                 "Bimbo",
-                "Personality"
+                "Personality",
+                "Mind"
               ],
               "until": "next",
               "wheel": "Enslavers Base"
@@ -641,7 +707,7 @@
             },
             {
               "type": "popup",
-              "text": "Bimbo "
+              "text": "Bimbo"
             }
           ]
         },
@@ -663,7 +729,7 @@
             },
             {
               "type": "popup",
-              "text": "Corrupted "
+              "text": "Corrupted"
             }
           ]
         },
@@ -685,7 +751,7 @@
             },
             {
               "type": "popup",
-              "text": "Goliath "
+              "text": "Goliath"
             }
           ]
         },
@@ -707,7 +773,7 @@
             },
             {
               "type": "popup",
-              "text": "Alpha "
+              "text": "Alpha"
             }
           ]
         },
@@ -729,7 +795,7 @@
             },
             {
               "type": "popup",
-              "text": "Silken "
+              "text": "Silken"
             }
           ]
         },
@@ -757,7 +823,7 @@
             },
             {
               "type": "popup",
-              "text": "Festive "
+              "text": "Festive"
             }
           ]
         },
@@ -773,7 +839,7 @@
             },
             {
               "type": "popup",
-              "text": "Mega "
+              "text": "Mega"
             }
           ]
         }
@@ -784,6 +850,7 @@
       "spins": 1,
       "duration": 2,
       "hidden": true,
+      "repeat": 2,
       "divider": " ",
       "segments": [
         {
@@ -827,7 +894,7 @@
             },
             {
               "type": "popup",
-              "text": "Bimbo "
+              "text": "Bimbo"
             }
           ]
         },
@@ -849,7 +916,7 @@
             },
             {
               "type": "popup",
-              "text": "Corruption "
+              "text": "Corruption"
             }
           ]
         },
@@ -870,7 +937,7 @@
             },
             {
               "type": "popup",
-              "text": "Alpha "
+              "text": "Alpha"
             }
           ]
         },
@@ -897,7 +964,7 @@
             },
             {
               "type": "popup",
-              "text": "Mind "
+              "text": "Mind"
             }
           ]
         },
@@ -922,7 +989,7 @@
             },
             {
               "type": "popup",
-              "text": "Personality "
+              "text": "Personality"
             }
           ]
         }
@@ -933,6 +1000,8 @@
       "spins": 1,
       "duration": 2,
       "hidden": true,
+      "repeat": 2,
+      "divider": "",
       "segments": [
         {
           "label": "Enslaver",
@@ -1037,6 +1106,7 @@
       "spins": 1,
       "duration": 1,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "Cat",
@@ -1045,7 +1115,8 @@
           "actions": [
             {
               "type": "popup",
-              "text": "cat"
+              "text": "cat",
+              "divider": ""
             }
           ]
         },
@@ -1056,7 +1127,8 @@
           "actions": [
             {
               "type": "popup",
-              "text": "puppy"
+              "text": "puppy",
+              "divider": ""
             }
           ]
         },
@@ -1067,7 +1139,8 @@
           "actions": [
             {
               "type": "popup",
-              "text": "wolf"
+              "text": "wolf",
+              "divider": ""
             }
           ]
         },
@@ -1078,7 +1151,8 @@
           "actions": [
             {
               "type": "popup",
-              "text": "bunny"
+              "text": "bunny",
+              "divider": ""
             }
           ]
         },
@@ -1089,7 +1163,8 @@
           "actions": [
             {
               "type": "popup",
-              "text": "hyena, complete with a massive clit"
+              "text": "hyena, complete with a massive clit",
+              "divider": ""
             }
           ]
         },
@@ -1100,7 +1175,8 @@
           "actions": [
             {
               "type": "popup",
-              "text": "fox"
+              "text": "fox",
+              "divider": ""
             }
           ]
         }
@@ -1109,8 +1185,77 @@
     {
       "name": "People",
       "spins": 1,
+      "duration": 2,
       "hidden": true,
+      "wip": true,
+      "repeat": 2,
       "segments": [
+        {
+          "label": "Kira",
+          "weight": 1,
+          "color": "#e76f51",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "@kirathewarrior1999"
+            }
+          ]
+        },
+        {
+          "label": "Hitomi",
+          "weight": 1,
+          "color": "#f4a261",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "@hitomimarie"
+            }
+          ]
+        },
+        {
+          "label": "Kayjay",
+          "weight": 1,
+          "color": "#e9c46a",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "@kayjaythebaybay"
+            }
+          ]
+        },
+        {
+          "label": "Anna",
+          "weight": 1,
+          "color": "#2a9d8f",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "@annaroserebooted2"
+            }
+          ]
+        },
+        {
+          "label": "Alpha",
+          "weight": 1,
+          "color": "#4d908e",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "a Well-Hung Alpha"
+            }
+          ]
+        },
+        {
+          "label": "Jera",
+          "weight": 1,
+          "color": "#577590",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "Me"
+            }
+          ]
+        },
         {
           "label": "Enslaved",
           "weight": 1,
@@ -1127,29 +1272,51 @@
     {
       "name": "Profession",
       "spins": 1,
+      "duration": 2,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "Stripper",
           "weight": 1,
-          "color": "#8400c6"
+          "color": "#8400c6",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "Stripper"
+            }
+          ]
         },
         {
           "label": "Bimbo",
           "weight": 1,
-          "color": "#ff00c8"
+          "color": "#ff00c8",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "Bimbo"
+            }
+          ]
         },
         {
           "label": "Nurse",
           "weight": 1,
-          "color": "#cb3727"
+          "color": "#cb3727",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "Nurse"
+            }
+          ]
         }
       ]
     },
     {
       "name": "Problematic",
       "spins": 1,
+      "duration": 2,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "Blonde",
@@ -1200,7 +1367,9 @@
     {
       "name": "Body Mods",
       "spins": 1,
+      "duration": 2,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "Boob Growth",
@@ -1252,6 +1421,7 @@
       "spins": 1,
       "duration": 0.5,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "1 Cup",
@@ -1291,7 +1461,9 @@
     {
       "name": "Holes",
       "spins": 1,
+      "duration": 2,
       "hidden": true,
+      "repeat": 2,
       "segments": [
         {
           "label": "Pussy",
@@ -1328,10 +1500,12 @@
     {
       "name": "Plural",
       "spins": 1,
+      "duration": 0,
       "hidden": true,
+      "repeat": 3,
       "segments": [
         {
-          "label": " ",
+          "label": ".",
           "weight": 1,
           "color": "#e76f51"
         },
@@ -1342,9 +1516,26 @@
           "actions": [
             {
               "type": "popup",
-              "text": "s"
+              "text": "s",
+              "divider": ""
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Wheel 20",
+      "spins": 1,
+      "segments": [
+        {
+          "label": "Prize A",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Prize B",
+          "weight": 1,
+          "color": "#f4a261"
         }
       ]
     }

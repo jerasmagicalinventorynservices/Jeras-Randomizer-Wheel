@@ -113,7 +113,7 @@ body.drag::after{content:"Drop wheel files to load them";position:fixed;inset:12
 }</pre>
       <p class="mute">Behaviour comes only from <code>actions</code> (or a single <code>action</code>), never from labels. Types: <code>reroll</code> (spin this wheel), <code>spin</code> (spin <code>wheel</code>, by file name or wheel name), <code>popup</code> (show <code>text</code>, pausing the chain) and <code>remove</code>. <code>weight</code> and <code>color</code> are optional.</p>
       <p class="mute"><b>remove:</b> <code>target</code> is a segment label, a list of labels (e.g. <code>["Banana","Plum"]</code>), or <code>"self"</code> (default) for the segment that was rolled; <code>wheel</code> picks another wheel (default: the current one). <code>until</code> is <code>"next"</code> (default, hidden for that wheel’s next spin only) or <code>"end"</code> (hidden until the current run finishes). A wheel never loses its last segment.</p>
-      <p class="mute"><b>Wheel options:</b> <code>spins</code> is the starting spin count (all in one results line). With <code>"userSpins": true</code> the player chooses the count instead, and each spin gets its own results line. <code>duration</code> is seconds per spin (default about 4, 0 is instant) and <code>pause</code> is seconds between spins.</p>
+      <p class="mute"><b>Wheel options:</b> <code>spins</code> is the starting spin count (all in one results line). With <code>"userSpins": true</code> the player chooses the count instead, and each spin gets its own results line. <code>duration</code> is seconds per spin (default about 4, 0 is instant) and <code>pause</code> is seconds between spins. <code>repeat</code> shows that many copies of the whole segment list in sequence (removals affect every copy).</p>
       <p class="mute"><b>Bundles:</b> <code>{ "wheels": [ {wheel}, {wheel} ] }</code> holds several wheels in one file; an optional bundle <code>"name"</code> groups them in the Wheel files list (bundles sharing a name merge, newer wheels replacing same-named ones). Refer to them by <code>name</code> or <code>"File.json#Wheel Name"</code>; the file name alone means the first wheel.</p>
       <p class="mute"><b>More options:</b> <code>"hidden": true</code> keeps a wheel out of the list but callable by other wheels (deleted with its bundle). <code>"divider"</code> on a wheel is the text placed before the spins its segments trigger (default <code>", "</code>); <code>"divider"</code> on a spin/reroll/suffix action overrides it. A <code>suffix</code> action places the rolled segment’s name at that point in the action order instead of at the start.</p>
     </details>
@@ -182,7 +182,7 @@ function normalize(data,file){
     });
     return{label:String(s.label!=null?s.label:"Segment "+(i+1)),weight:s.weight>0?+s.weight:1,color:s.color||PAL[i%PAL.length],actions:acts};
   });
-  return{file:file,name:data.name||noext(file),segs:segs,hidden:[],secret:!!data.hidden,priority:data.priority!=null&&isFinite(+data.priority)?+data.priority:null,divider:data.divider!=null?String(data.divider):", ",bundle:null,keys:[],spins:Math.max(1,Math.floor(data.spins)||1),userSpins:!!data.userSpins,
+  return{file:file,name:data.name||noext(file),segs:segs,hidden:[],secret:!!data.hidden,repeat:Math.max(1,Math.min(50,Math.floor(data.repeat)||1)),priority:data.priority!=null&&isFinite(+data.priority)?+data.priority:null,divider:data.divider!=null?String(data.divider):", ",bundle:null,keys:[],spins:Math.max(1,Math.floor(data.spins)||1),userSpins:!!data.userSpins,
     duration:data.duration>=0?+data.duration:null,pause:data.pause>=0?+data.pause:null};
 }
 function register(file,data,src){
@@ -220,6 +220,7 @@ function lookup(ref){
 function view(w){
   var s=w.segs.filter(function(x){return!w.hidden.some(function(h){return h.seg===x})});
   if(!s.length)s=w.segs;
+  if(w.repeat>1){var b=s;s=[];for(var i=0;i<w.repeat;i++)s=s.concat(b)}
   return{segs:s,total:s.reduce(function(a,x){return a+x.weight},0)};
 }
 

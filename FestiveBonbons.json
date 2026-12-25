@@ -132,11 +132,6 @@
               "text": "Your mind is modified to make you believe you are"
             }
           ]
-        },
-        {
-          "label": "Visitor",
-          "weight": 0.01,
-          "color": "#8e6bbf"
         }
       ]
     },
@@ -176,31 +171,6 @@
             {
               "type": "popup",
               "text": "Your body shivers with pleasure as it slowly transforms into that of a were"
-            }
-          ]
-        },
-        {
-          "label": "Body Swap",
-          "weight": 1,
-          "color": "#e9c46a",
-          "actions": [
-            {
-              "type": "remove",
-              "target": [
-                "Jera",
-                "Alpha"
-              ],
-              "until": "next",
-              "wheel": "People"
-            },
-            {
-              "type": "spin",
-              "wheel": "People",
-              "count": 1
-            },
-            {
-              "type": "popup",
-              "text": "Your body is transformed into that of"
             }
           ]
         }
@@ -481,27 +451,6 @@
       "duration": 1,
       "hidden": true,
       "segments": [
-        {
-          "label": "Person",
-          "weight": 1,
-          "color": "#e76f51",
-          "actions": [
-            {
-              "type": "remove",
-              "target": [
-                "Jera",
-                "Alpha"
-              ],
-              "until": "next",
-              "wheel": "People"
-            },
-            {
-              "type": "spin",
-              "wheel": "People",
-              "count": 1
-            }
-          ]
-        },
         {
           "label": "Profession",
           "weight": 1,
@@ -1162,72 +1111,6 @@
       "spins": 1,
       "hidden": true,
       "segments": [
-        {
-          "label": "Kira",
-          "weight": 1,
-          "color": "#e76f51",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "@kirathewarrior1999"
-            }
-          ]
-        },
-        {
-          "label": "Hitomi",
-          "weight": 1,
-          "color": "#f4a261",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "@hitomimarie"
-            }
-          ]
-        },
-        {
-          "label": "Kayjay",
-          "weight": 1,
-          "color": "#e9c46a",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "@kayjaythebaybay"
-            }
-          ]
-        },
-        {
-          "label": "Anna",
-          "weight": 1,
-          "color": "#2a9d8f",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "@annaroserebooted2"
-            }
-          ]
-        },
-        {
-          "label": "Alpha",
-          "weight": 1,
-          "color": "#4d908e",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "a Well-Hung Alpha"
-            }
-          ]
-        },
-        {
-          "label": "Jera",
-          "weight": 1,
-          "color": "#577590",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "Me"
-            }
-          ]
-        },
         {
           "label": "Enslaved",
           "weight": 1,

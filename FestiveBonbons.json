@@ -1191,50 +1191,6 @@
       "repeat": 2,
       "segments": [
         {
-          "label": "Kira",
-          "weight": 1,
-          "color": "#e76f51",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "@kirathewarrior1999"
-            }
-          ]
-        },
-        {
-          "label": "Hitomi",
-          "weight": 1,
-          "color": "#f4a261",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "@hitomimarie"
-            }
-          ]
-        },
-        {
-          "label": "Kayjay",
-          "weight": 1,
-          "color": "#e9c46a",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "@kayjaythebaybay"
-            }
-          ]
-        },
-        {
-          "label": "Anna",
-          "weight": 1,
-          "color": "#2a9d8f",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "@annaroserebooted2"
-            }
-          ]
-        },
-        {
           "label": "Alpha",
           "weight": 1,
           "color": "#4d908e",

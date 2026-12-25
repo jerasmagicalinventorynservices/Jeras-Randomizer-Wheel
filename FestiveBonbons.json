@@ -1,0 +1,512 @@
+{
+  "name": "Festive Bonbons",
+  "wheels": [
+    {
+      "name": "Festive Bonbons",
+      "spins": 1,
+      "duration": 2,
+      "userSpins": true,
+      "segments": [
+        {
+          "label": "Naughty ",
+          "weight": 1,
+          "color": "#b5210b",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "Naughty Naughty, and Oh So Sweet. Just like you, a Perfect Festive Treat "
+            },
+            {
+              "type": "spin",
+              "wheel": "Naughty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "label": "Nice",
+          "weight": 1,
+          "color": "#ffffff",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "It's Nice and Sweet with a Festive Mood. And now, so are you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Naughty",
+      "spins": 1,
+      "duration": 1,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "Transformation",
+          "weight": 1,
+          "color": "#e76f51",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Transformations",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "label": "Mood Shift",
+          "weight": 1,
+          "color": "#f4a261",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Mood Shift",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "label": "Potions",
+          "weight": 1,
+          "color": "#2a9d8f",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Potions",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "label": "Enslavers",
+          "weight": 1,
+          "color": "#e9c46a",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Count",
+              "count": 1
+            },
+            {
+              "type": "spin",
+              "wheel": "Enslavers Prefix",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "label": "Wildcard",
+          "weight": 0.5,
+          "color": "#4d908e",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Wildcard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "label": "Character Break",
+          "weight": 0.1,
+          "color": "#5775ff"
+        },
+        {
+          "label": "Visitor",
+          "weight": 1,
+          "color": "#8e6bbf"
+        }
+      ]
+    },
+    {
+      "name": "Transformations",
+      "spins": 1,
+      "duration": 1,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "Body Mod",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Were",
+          "weight": 1,
+          "color": "#f4a261",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Animals",
+              "count": 1,
+              "divider": ""
+            }
+          ]
+        },
+        {
+          "label": "Body Swap",
+          "weight": 1,
+          "color": "#e9c46a"
+        }
+      ]
+    },
+    {
+      "name": "Mood Shift",
+      "spins": 1,
+      "duration": 1,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "Sexy",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Slutty",
+          "weight": 1,
+          "color": "#f4a261"
+        },
+        {
+          "label": "Excitable",
+          "weight": 1,
+          "color": "#e9c46a"
+        },
+        {
+          "label": "Horny",
+          "weight": 1,
+          "color": "#2a9d8f"
+        },
+        {
+          "label": "Goon",
+          "weight": 1,
+          "color": "#4d908e"
+        },
+        {
+          "label": "Puppet",
+          "weight": 1,
+          "color": "#577590"
+        },
+        {
+          "label": "Pet",
+          "weight": 1,
+          "color": "#8e6bbf"
+        }
+      ]
+    },
+    {
+      "name": "Potions",
+      "spins": 1,
+      "duration": 1,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "Pink Lust",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Alpha's Afterglow",
+          "weight": 1,
+          "color": "#f4a261"
+        },
+        {
+          "label": "Mindless Midnight",
+          "weight": 1,
+          "color": "#e9c46a"
+        },
+        {
+          "label": "White Fog",
+          "weight": 1,
+          "color": "#2a9d8f"
+        },
+        {
+          "label": "Festive Bonbon",
+          "weight": 1,
+          "color": "#4d908e",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Festive Bonbons",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "label": "Edge X",
+          "weight": 1,
+          "color": "#577590"
+        },
+        {
+          "label": "Orgasmic O",
+          "weight": 1,
+          "color": "#8e6bbf"
+        }
+      ]
+    },
+    {
+      "name": "Enslaver Prefix",
+      "spins": 1,
+      "duration": 0,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Bimbo",
+          "weight": 1,
+          "color": "#f4a261"
+        },
+        {
+          "label": "Corrupted",
+          "weight": 1,
+          "color": "#e9c46a"
+        },
+        {
+          "label": "Goliath",
+          "weight": 1,
+          "color": "#2a9d8f"
+        },
+        {
+          "label": "Alpha",
+          "weight": 1,
+          "color": "#4d908e"
+        },
+        {
+          "label": "Silken",
+          "weight": 1,
+          "color": "#577590"
+        },
+        {
+          "label": "Festive",
+          "weight": 1,
+          "color": "#8e6bbf"
+        }
+      ]
+    },
+    {
+      "name": "Enslavers Base",
+      "spins": 1,
+      "duration": 0,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Bimbo",
+          "weight": 1,
+          "color": "#f4a261"
+        },
+        {
+          "label": "Corruption",
+          "weight": 1,
+          "color": "#e9c46a"
+        },
+        {
+          "label": "Alpha",
+          "weight": 1,
+          "color": "#2a9d8f"
+        }
+      ]
+    },
+    {
+      "name": "Enslavers Suffix",
+      "spins": 1,
+      "duration": 0,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "Enslaver",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Bomb",
+          "weight": 1,
+          "color": "#f4a261"
+        },
+        {
+          "label": "Pulsar",
+          "weight": 1,
+          "color": "#e9c46a"
+        },
+        {
+          "label": "Popper",
+          "weight": 1,
+          "color": "#2a9d8f"
+        },
+        {
+          "label": "Ender",
+          "weight": 1,
+          "color": "#4d908e"
+        },
+        {
+          "label": "Drainer",
+          "weight": 1,
+          "color": "#577590"
+        }
+      ]
+    },
+    {
+      "name": "Character Break",
+      "spins": 1,
+      "duration": 1,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "Person",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Profession",
+          "weight": 1,
+          "color": "#f4a261"
+        },
+        {
+          "label": "Problematic",
+          "weight": 1,
+          "color": "#e9c46a"
+        }
+      ]
+    },
+    {
+      "name": "Wildcard",
+      "spins": 1,
+      "duration": 0,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "Extra Naughty",
+          "weight": 1,
+          "color": "#e76f51",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Naughty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "label": "Spin Again",
+          "weight": 1,
+          "color": "#f4a261",
+          "actions": [
+            {
+              "type": "reroll",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Count",
+      "spins": 1,
+      "duration": 0,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "1",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "2",
+          "weight": 1,
+          "color": "#f4a261"
+        },
+        {
+          "label": "3",
+          "weight": 1,
+          "color": "#e9c46a"
+        },
+        {
+          "label": "4",
+          "weight": 1,
+          "color": "#2a9d8f"
+        },
+        {
+          "label": "5",
+          "weight": 1,
+          "color": "#4d908e"
+        }
+      ]
+    },
+    {
+      "name": "Animals",
+      "spins": 1,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "Cat",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Puppy",
+          "weight": 1,
+          "color": "#f4a261"
+        },
+        {
+          "label": "Wolf",
+          "weight": 1,
+          "color": "#e9c46a"
+        },
+        {
+          "label": "Bunny",
+          "weight": 1,
+          "color": "#2a9d8f"
+        }
+      ]
+    },
+    {
+      "name": "People",
+      "spins": 1,
+      "hidden": true,
+      "segments": [
+        {
+          "label": "Kira",
+          "weight": 1,
+          "color": "#e76f51"
+        },
+        {
+          "label": "Hitomi",
+          "weight": 1,
+          "color": "#f4a261"
+        },
+        {
+          "label": "Kayjay",
+          "weight": 1,
+          "color": "#e9c46a"
+        },
+        {
+          "label": "Anna",
+          "weight": 1,
+          "color": "#2a9d8f"
+        },
+        {
+          "label": "Alpha",
+          "weight": 1,
+          "color": "#4d908e"
+        },
+        {
+          "label": "Jera",
+          "weight": 1,
+          "color": "#577590"
+        },
+        {
+          "label": "Enslaved",
+          "weight": 1,
+          "color": "#8e6bbf"
+        }
+      ]
+    }
+  ]
+}

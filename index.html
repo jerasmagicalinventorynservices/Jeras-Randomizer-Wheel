@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jera's Randomizer Wheel</title>
+<meta name="description" content="A customisable chain-spinning randomizer wheel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A1%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b18;--mute:#6b665d;--line:#ddd8cc;--acc:#d9482b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--card:#222126;--ink:#f1eee8;--mute:#9d978c;--line:#38363d;--acc:#ff6a4a}}
+:root[data-theme="dark"]{--bg:#17161a;--card:#222126;--ink:#f1eee8;--mute:#9d978c;--line:#38363d;--acc:#ff6a4a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){main{grid-template-columns:minmax(0,480px) minmax(0,1fr);align-items:start}}
+h1{font-size:22px;margin:0 0 4px;grid-column:1/-1}
+h1 small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stage{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:0 auto}
+canvas{width:100%;height:100%;display:block}
+.ptr{position:absolute;left:50%;top:-6px;width:36px;height:44px;transform:translateX(-50%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));z-index:2}
+.wname{text-align:center;font-weight:600;margin:10px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button,select,input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}
+button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700;flex:1;min-width:120px}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=number]{width:74px}
+label{color:var(--mute);font-size:14px}
+h2{font-size:15px;margin:0 0 8px}
+#line{min-height:52px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;word-break:break-word;font-size:17px}
+#line div+div{margin-top:6px}
+#line .a{color:var(--acc);font-weight:600}
+#line .cur{opacity:.55}
+.mute{color:var(--mute);font-size:14px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+li:last-child{border:0}
+#msgs div{font-size:13px;color:var(--mute)}#msgs .err{color:var(--acc)}
+pre{overflow-x:auto;background:var(--bg);border-radius:8px;padding:10px;font-size:12px;margin:8px 0 0}
+details summary{cursor:pointer;font-weight:600;font-size:15px}
+.stack{display:grid;gap:16px}
+#pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+#pop.on{display:flex}
+#pop .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:420px;width:100%;text-align:center}
+#pop p{font-size:20px;margin:0 0 16px;white-space:pre-wrap;word-break:break-word}
+details.grp{border-bottom:1px solid var(--line)}
+details.grp>summary{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;font-size:14px}
+details.grp ul{padding-left:14px}
+button.del{padding:2px 8px;font-size:13px;color:var(--mute)}
+body.drag::after{content:"Drop wheel files to load them";position:fixed;inset:12px;border:3px dashed var(--acc);border-radius:16px;background:rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:30;pointer-events:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Jera's Randomizer Wheel<small>Load or drop wheel files; segments can reroll, call other wheels, show pop-ups or remove segments.</small></h1>
+
+<section class="card">
+  <div class="stage">
+    <svg class="ptr" viewBox="0 0 36 44"><path d="M18 44 L2 6 Q18 -4 34 6 Z" fill="#e8372b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+    <canvas id="cv"></canvas>
+  </div>
+  <p class="wname" id="wname">–</p>
+  <div class="row">
+    <select id="start" aria-label="Starting wheel"></select>
+    <label id="nl" style="display:none">Spins <input type="number" id="n" min="1" max="50" value="1"></label>
+    <button class="go" id="spin">SPIN</button>
+  </div>
+  <div class="mute" id="status" style="margin-top:8px"></div>
+</section>
+
+<div class="stack">
+  <section class="card">
+    <h2>Results</h2>
+    <div id="line"><span class="mute">Nothing rolled yet.</span></div>
+    <div class="row"><button id="copy">Copy results</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Wheel files</h2>
+    <input type="file" id="files" multiple>
+    <!-- DRAG-AND-DROP INFO (hidden from users; remove the comment markers to show it)
+    <p class="mute">Drag and drop files anywhere on this page, or pick them above. Any extension works as long as the contents are JSON. A file with the same name as a loaded one replaces it (including the demos). The defaults themselves sit in <code>&lt;script type="application/json" data-file="…"&gt;</code> blocks in the page source: paste any wheel file’s contents into one to change the defaults.</p>
+    -->
+    <div id="bonus" style="display:none"><p class="mute" style="margin:12px 0 0"><b>Bonus packs</b> (folders next to this page)</p><div id="bonuslist"></div></div>
+    <div id="loaded"></div>
+    <div id="msgs"></div>
+  </section>
+
+  <!-- FILE FORMAT (hidden from users; remove the comment markers to show it)
+  <section class="card">
+    <details>
+      <summary>File format</summary>
+<pre>{
+  "name": "Demo Wheel",
+  "spins": 1,
+  "userSpins": true,
+  "duration": 4,
+  "pause": 0.8,
+  "segments": [
+    { "label": "Win", "weight": 1, "color": "#2a9d8f",
+      "actions": [ { "type": "popup", "text": "You win!" } ] },
+    { "label": "Spin Again",
+      "actions": [ { "type": "reroll", "count": 1 } ] },
+    { "label": "Second Wheel",
+      "actions": [ { "type": "spin", "wheel": "SecondDemo.json", "count": 1 } ] },
+    { "label": "One-shot",
+      "actions": [ { "type": "remove", "target": "self", "until": "end" } ] }
+  ]
+}</pre>
+      <p class="mute">Behaviour comes only from <code>actions</code> (or a single <code>action</code>), never from labels. Types: <code>reroll</code> (spin this wheel), <code>spin</code> (spin <code>wheel</code>, by file name or wheel name), <code>popup</code> (show <code>text</code>, pausing the chain) and <code>remove</code>. <code>weight</code> and <code>color</code> are optional.</p>
+      <p class="mute"><b>remove:</b> <code>target</code> is a segment label, a list of labels (e.g. <code>["Banana","Plum"]</code>), or <code>"self"</code> (default) for the segment that was rolled; <code>wheel</code> picks another wheel (default: the current one). <code>until</code> is <code>"next"</code> (default, hidden for that wheel’s next spin only) or <code>"end"</code> (hidden until the current run finishes). A wheel never loses its last segment.</p>
+      <p class="mute"><b>Wheel options:</b> <code>spins</code> is the starting spin count (all in one results line). With <code>"userSpins": true</code> the player chooses the count instead, and each spin gets its own results line. <code>duration</code> is seconds per spin (default about 4, 0 is instant) and <code>pause</code> is seconds between spins.</p>
+      <p class="mute"><b>Bundles:</b> <code>{ "wheels": [ {wheel}, {wheel} ] }</code> holds several wheels in one file; an optional bundle <code>"name"</code> groups them in the Wheel files list (bundles sharing a name merge, newer wheels replacing same-named ones). Refer to them by <code>name</code> or <code>"File.json#Wheel Name"</code>; the file name alone means the first wheel.</p>
+      <p class="mute"><b>More options:</b> <code>"hidden": true</code> keeps a wheel out of the list but callable by other wheels (deleted with its bundle). <code>"divider"</code> on a wheel is the text placed before the spins its segments trigger (default <code>", "</code>); <code>"divider"</code> on a spin/reroll/suffix action overrides it. A <code>suffix</code> action places the rolled segment’s name at that point in the action order instead of at the start.</p>
+    </details>
+  </section>
+  -->
+</div>
+</main>
+<div id="pop" role="dialog" aria-modal="true"><div class="box"><p id="poptxt"></p><button class="go" id="popok" style="width:100%">OK</button></div></div>
+
+<!-- ===== DEMO WHEELS (only used when no wheel .json files are found next to this page) =====
+  Each block below is an ordinary wheel file. To customise the defaults, paste the contents of any
+  wheel file (a single wheel or a bundle) between the tags, and set data-file to the file name that
+  other wheels use to call it. Add more blocks or delete these. Keep the JSON valid. -->
+<script type="application/json" data-file="DemoWheel.json">
+{
+  "name": "Demo Wheel",
+  "userSpins": true,
+  "duration": 4,
+  "segments": [
+    { "label": "Win", "color": "#2a9d8f", "actions": [ { "type": "popup", "text": "You win!" } ] },
+    { "label": "Lose", "color": "#d6527a", "actions": [ { "type": "popup", "text": "You lose!" } ] },
+    { "label": "Spin Again", "color": "#e9c46a", "actions": [ { "type": "reroll", "count": 1 } ] },
+    { "label": "Second Wheel", "color": "#8e6bbf", "actions": [ { "type": "spin", "wheel": "SecondDemo.json", "count": 1 } ] },
+    { "label": "Win", "color": "#2a9d8f", "actions": [ { "type": "popup", "text": "You win!" } ] },
+    { "label": "Lose", "color": "#d6527a", "actions": [ { "type": "popup", "text": "You lose!" } ] },
+    { "label": "Spin Again", "color": "#e9c46a", "actions": [ { "type": "reroll", "count": 1 } ] },
+    { "label": "Second Wheel", "color": "#8e6bbf", "actions": [ { "type": "spin", "wheel": "SecondDemo.json", "count": 1 } ] }
+  ]
+}
+</script>
+<script type="application/json" data-file="SecondDemo.json">
+{
+  "name": "Second Demo",
+  "duration": 1.5,
+  "segments": [
+    { "label": "Win", "color": "#2a9d8f", "actions": [ { "type": "popup", "text": "You win!" } ] },
+    { "label": "Lose", "color": "#d6527a", "actions": [ { "type": "popup", "text": "You lose!" } ] },
+    { "label": "Win", "color": "#2a9d8f", "actions": [ { "type": "popup", "text": "You win!" } ] },
+    { "label": "Lose", "color": "#d6527a", "actions": [ { "type": "popup", "text": "You lose!" } ] },
+    { "label": "Win", "color": "#2a9d8f", "actions": [ { "type": "popup", "text": "You win!" } ] },
+    { "label": "Lose", "color": "#d6527a", "actions": [ { "type": "popup", "text": "You lose!" } ] }
+  ]
+}
+</script>
+
+<script>
+(function(){
+var PAL=["#e76f51","#f4a261","#e9c46a","#2a9d8f","#4d908e","#577590","#8e6bbf","#d6527a"];
+var list=[],rot=0,cur=null,frozen=null,busy=false,CAP=200,lines=[],sel=null,openG={};
+var $=function(i){return document.getElementById(i)};
+var cv=$("cv"),ctx=cv.getContext("2d");
+
+
+
+function base(s){return String(s).split(/[\\/]/).pop().trim().toLowerCase()}
+function noext(s){return s.replace(/\.[^.]*$/,"")}
+function msg(t,err){var d=document.createElement("div");d.textContent=t;if(err)d.className="err";$("msgs").prepend(d)}
+
+function normalize(data,file){
+  if(!data||!Array.isArray(data.segments)||!data.segments.length)throw new Error("needs a non-empty \"segments\" array");
+  var segs=data.segments.map(function(s,i){
+    if(typeof s==="string")s={label:s};
+    var acts=[].concat(s.actions||s.action||[]).map(function(a){
+      var t=a.type==="popup"?"popup":a.type==="remove"?"remove":a.type==="suffix"?"suffix":(a.type==="spin"||a.wheel)?"spin":"reroll";
+      return{type:t,divider:a.divider!=null?String(a.divider):null,wheel:a.wheel,target:a.target,until:a.until==="end"?"end":"next",text:String(a.text!=null?a.text:(a.message||"")),count:Math.max(1,Math.floor(a.count||a.times||1))};
+    });
+    return{label:String(s.label!=null?s.label:"Segment "+(i+1)),weight:s.weight>0?+s.weight:1,color:s.color||PAL[i%PAL.length],actions:acts};
+  });
+  return{file:file,name:data.name||noext(file),segs:segs,hidden:[],secret:!!data.hidden,priority:data.priority!=null&&isFinite(+data.priority)?+data.priority:null,divider:data.divider!=null?String(data.divider):", ",bundle:null,keys:[],spins:Math.max(1,Math.floor(data.spins)||1),userSpins:!!data.userSpins,
+    duration:data.duration>=0?+data.duration:null,pause:data.pause>=0?+data.pause:null};
+}
+function register(file,data,src){
+  var isB=Array.isArray(data)||!!(data&&Array.isArray(data.wheels));
+  var arr=isB?(Array.isArray(data)?data:data.wheels):[data];
+  if(!arr.length)throw new Error("bundle has no wheels");
+  var bn=isB?String((!Array.isArray(data)&&data.name)||noext(file)):null;
+  if(bn){var ex=list.find(function(x){return x.bundle&&x.bundle.toLowerCase()===bn.toLowerCase()});if(ex)bn=ex.bundle}
+  var bp=isB&&!Array.isArray(data)&&data.priority!=null&&isFinite(+data.priority)?+data.priority:0;
+  var f=base(file),ws=arr.map(function(d,i){
+    var w=normalize(d,file);
+    if(w.priority==null)w.priority=bp;
+    w.src=src||file;
+    if(isB&&!(d&&d.name))w.name=noext(file)+" "+(i+1);
+    var n=w.name.toLowerCase();
+    w.bundle=bn;w.keys=[n];
+    if(!isB||i===0)w.keys.push(f,noext(f));
+    if(isB)w.keys.push(f+"#"+n,noext(f)+"#"+n);
+    return w;
+  });
+  if(!isB)list=list.filter(function(x){return!(x.src===(src||file)&&!x.bundle)});
+  var ok=[];
+  ws.forEach(function(w){
+    var ex=list.find(function(x){return x.name.toLowerCase()===w.name.toLowerCase()});
+    if(ex&&ex.priority>w.priority){msg("Skipped \""+w.name+"\" from "+file+": a higher-priority version ("+ex.priority+" vs "+w.priority+") is already loaded.");return}
+    list=list.filter(function(x){return x!==ex});
+    list.push(w);ok.push(w);
+  });
+  return ok;
+}
+function lookup(ref){
+  var b=base(ref||""),n=noext(b);
+  return list.find(function(w){return w.keys.indexOf(b)>-1})||list.find(function(w){return w.keys.indexOf(n)>-1})||null;
+}
+function view(w){
+  var s=w.segs.filter(function(x){return!w.hidden.some(function(h){return h.seg===x})});
+  if(!s.length)s=w.segs;
+  return{segs:s,total:s.reduce(function(a,x){return a+x.weight},0)};
+}
+
+function syncN(){
+  var s=list[$("start").value],on=s&&s.userSpins;
+  $("nl").style.display=on?"":"none";
+  if(on)$("n").value=s.spins;
+}
+function delWheels(fn){list=list.filter(function(w){return!fn(w)});refresh()}
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function row(w,ul){
+  var li=mk("li"),d=mk("button","del","✕");
+  d.title="Delete wheel";d.onclick=function(){delWheels(function(x){return x===w})};
+  li.append(mk("span",null,w.name+" · "+w.segs.length+" segments"),d);ul.appendChild(li);
+}
+function refresh(){
+  var s=$("start"),box=$("loaded"),seen={},hid=0;
+  s.innerHTML="";
+  list.forEach(function(w,i){
+    if(w.secret)return;
+    var o=mk("option",null,w.name);o.value=i;
+    if(sel&&w.name.toLowerCase()===sel.name.toLowerCase())o.selected=true;
+    s.appendChild(o);
+  });
+  sel=s.value!==""?list[s.value]:null;
+  box.innerHTML="";
+  list.forEach(function(w){
+    if(!w.bundle){
+      if(w.secret){hid++;return}
+      var u=mk("ul");row(w,u);box.appendChild(u);return;
+    }
+    var k=w.bundle.toLowerCase();if(seen[k])return;seen[k]=1;
+    var ws=list.filter(function(x){return x.bundle&&x.bundle.toLowerCase()===k}),vw=ws.filter(function(x){return!x.secret});
+    var d=mk("details","grp"),sm=mk("summary"),u2=mk("ul"),b=mk("button","del","Delete bundle");
+    b.onclick=function(e){e.preventDefault();delWheels(function(x){return x.bundle&&x.bundle.toLowerCase()===k})};
+    sm.append(mk("span",null,w.bundle+" ("+vw.length+(ws.length>vw.length?" + "+(ws.length-vw.length)+" hidden":"")+")"),b);
+    vw.forEach(function(x){row(x,u2)});
+    d.open=openG[k]!==false;d.append(sm,u2);d.ontoggle=function(){openG[k]=d.open};
+    box.appendChild(d);
+  });
+  if(hid){
+    var u3=mk("ul"),li=mk("li"),c=mk("button","del","Delete");
+    c.onclick=function(){delWheels(function(x){return x.secret&&!x.bundle})};
+    li.append(mk("span","mute",hid+" hidden standalone wheel"+(hid>1?"s":"")),c);u3.appendChild(li);box.appendChild(u3);
+  }
+  syncN();
+  if(sel){if(!busy)show(sel)}else if(!busy){cur=null;$("wname").textContent="–";draw()}
+}
+function show(w){cur=w;frozen=null;$("wname").textContent=w.name;draw()}
+
+function size(){
+  var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+  cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw();
+}
+function draw(){
+  var W=cv.width,H=cv.height,R=W/2-8;
+  ctx.clearRect(0,0,W,H);
+  if(!cur)return;
+  var V=frozen&&frozen.w===cur?frozen.V:view(cur);
+  ctx.save();ctx.translate(W/2,H/2);
+  var a=rot;
+  V.segs.forEach(function(s){
+    var span=s.weight/V.total*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R,a,a+span);ctx.closePath();
+    ctx.fillStyle=s.color;ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,.85)";ctx.stroke();
+    ctx.save();ctx.rotate(a+span/2);ctx.textAlign="right";ctx.textBaseline="middle";
+    var fs=Math.max(11,Math.min(R/10,R*span/1.6)),txt=s.label,max=R*.78;
+    ctx.font="600 "+fs+"px system-ui,sans-serif";
+    while(txt.length>2&&ctx.measureText(txt).width>max)txt=txt.slice(0,-2);
+    if(txt!==s.label)txt+="…";
+    ctx.fillStyle="#fff";ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=3;
+    ctx.fillText(txt,R-12,0);ctx.restore();
+    a+=span;
+  });
+  ctx.beginPath();ctx.arc(0,0,R*.08,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+  ctx.lineWidth=4;ctx.strokeStyle="rgba(0,0,0,.2)";ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.stroke();
+  ctx.restore();
+}
+
+function pick(V){
+  var r=Math.random()*V.total,i=0;
+  for(;i<V.segs.length-1;i++){r-=V.segs[i].weight;if(r<0)break}
+  return i;
+}
+function animate(w,V,idx){
+  return new Promise(function(res){
+    var T=Math.PI*2,off=0;
+    for(var i=0;i<idx;i++)off+=V.segs[i].weight/V.total*T;
+    var span=V.segs[idx].weight/V.total*T;
+    var inner=off+span*(0.12+Math.random()*0.76);
+    var R0=(((-Math.PI/2-inner)%T)+T)%T;
+    var dur=w.duration!=null?w.duration*1000:3600+Math.random()*800;
+    var from=rot,min=from+T*(Math.max(1,Math.min(5,dur/700))+Math.random());
+    var to=min-(((min%T)+T)%T)+R0;
+    if(to<min)to+=T;
+    var t0=performance.now();if(dur<50){rot=to;draw();res();return}
+    (function f(now){
+      var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3.4);
+      rot=from+(to-from)*e;draw();
+      if(p<1)requestAnimationFrame(f);else res();
+    })(t0);
+  });
+}
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function popup(t){return new Promise(function(res){
+  $("poptxt").textContent=t;$("pop").className="on";$("popok").focus();
+  $("popok").onclick=function(){$("pop").className="";res()};
+})}
+
+function renderLines(extra){
+  var el=$("line");el.innerHTML="";
+  lines.forEach(function(L,li){
+    var d=document.createElement("div");
+    if(lines.length>1){var n=document.createElement("b");n.className="mute";n.textContent=(li+1)+". ";d.appendChild(n)}
+    L.forEach(function(r,i){
+      if(i)d.appendChild(document.createTextNode(r.div!=null?r.div:", "));
+      var s=document.createElement("span");s.textContent=r.label;if(r.acts)s.className="a";d.appendChild(s);
+    });
+    if(extra&&li===lines.length-1){var c=document.createElement("span");c.className="cur";c.textContent=L.length?", …":"…";d.appendChild(c)}
+    el.appendChild(d);
+  });
+}
+
+async function chain(start,count){
+  var L=[],queue=[],done=0;lines.push(L);
+  for(var i=0;i<count;i++)queue.push({w:start,div:start.divider});
+  while(queue.length){
+    if(done>=CAP){msg("Stopped after "+CAP+" spins (possible infinite loop).",1);break}
+    var q=queue.shift(),w=q.w;
+    if(q.popup!==undefined){
+      var P=[q];while(queue.length&&queue[0].popup!==undefined)P.push(queue.shift());
+      P=P.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){return(a.x.seq-b.x.seq)||(a.i-b.i)}).map(function(o){return o.x.popup}).filter(Boolean);
+      if(P.length)await popup(P.join(" "));
+      continue}
+    if(q.sfx!==undefined){L.push({label:q.sfx,acts:true,div:q.div});renderLines(queue.length>0);continue}
+    show(w);
+    $("status").textContent="Spinning "+w.name+" · "+queue.length+" queued";
+    renderLines(true);
+    var V=view(w),idx=pick(V);
+    await animate(w,V,idx);done++;frozen={w:w,V:V};
+    var seg=V.segs[idx];
+    if(!seg.actions.some(function(a){return a.type==="suffix"}))L.push({label:seg.label,acts:seg.actions.length>0,div:q.div});
+    w.hidden=w.hidden.filter(function(h){return h.until==="end"});
+    var add=[];
+    seg.actions.forEach(function(a){
+      if(a.type==="popup"){add.push({popup:a.text,seq:done});return}
+      var dv=a.divider!=null?a.divider:w.divider;
+      if(a.type==="suffix"){add.push({sfx:seg.label,div:dv});return}
+      var tw=a.type==="reroll"?w:(a.wheel?lookup(a.wheel):(a.type==="remove"?w:null));
+      if(!tw){msg("Wheel not loaded: "+a.wheel+" (called by \""+seg.label+"\")",1);return}
+      if(a.type==="remove"){
+        var tgs=[].concat(a.target==null?"self":a.target).map(function(x){return String(x).toLowerCase()});
+        var hit=tw.segs.filter(function(s){return tgs.indexOf(s.label.toLowerCase())>-1});
+        if(tgs.indexOf("self")>-1&&tw===w)hit.push(seg);
+        hit.forEach(function(s){tw.hidden.push({seg:s,until:a.until})});
+        return;
+      }
+      for(var k=0;k<a.count;k++)add.push({w:tw,div:dv});
+    });
+    queue.unshift.apply(queue,add);
+    draw();renderLines(queue.length>0);
+    await sleep(w.pause!=null?w.pause*1000:(w.duration!=null?Math.min(850,w.duration*200):850));
+  }
+  return done;
+}
+async function run(){
+  if(busy||!list[$("start").value])return;
+  busy=true;$("spin").disabled=true;$("msgs").innerHTML="";lines=[];
+  list.forEach(function(w){w.hidden=[]});
+  var start=list[$("start").value],total=0;
+  var groups=start.userSpins?Math.max(1,Math.min(50,parseInt($("n").value)||1)):1;
+  for(var g=0;g<groups;g++)total+=await chain(start,start.userSpins?1:start.spins);
+  renderLines(false);
+  $("status").textContent="Done · "+total+" spin"+(total===1?"":"s");
+  busy=false;$("spin").disabled=false;
+}
+
+$("spin").onclick=run;
+$("start").onchange=function(){sel=list[$("start").value];syncN();if(!busy&&sel)show(sel)};
+$("copy").onclick=function(){
+  var t=lines.map(function(L){return L.map(function(r,i){return(i?(r.div!=null?r.div:", "):"")+r.label}).join("")}).join("\n");
+  try{navigator.clipboard.writeText(t).then(function(){$("copy").textContent="Copied"},function(){});}catch(e){}
+  setTimeout(function(){$("copy").textContent="Copy results"},1200);
+};
+async function loadFiles(fl){
+  for(var f of Array.from(fl)){
+    try{var ws=register(f.name,JSON.parse(await f.text()));msg("Loaded "+f.name+" → "+ws.map(function(x){return x.name}).join(", "))}
+    catch(err){msg(f.name+": "+err.message,1)}
+  }
+  refresh();
+}
+$("files").onchange=function(e){loadFiles(e.target.files);e.target.value=""};
+var dz=0;
+window.addEventListener("dragenter",function(e){e.preventDefault();dz++;document.body.classList.add("drag")});
+window.addEventListener("dragover",function(e){e.preventDefault()});
+window.addEventListener("dragleave",function(){dz=Math.max(0,dz-1);if(!dz)document.body.classList.remove("drag")});
+window.addEventListener("drop",function(e){
+  e.preventDefault();dz=0;document.body.classList.remove("drag");
+  if(e.dataTransfer&&e.dataTransfer.files.length)loadFiles(e.dataTransfer.files);
+});
+
+var SKIP=/^(wheel-manifest|package|package-lock|tsconfig|composer|manifest)\.json$/i,MAN,LC={},GHC=null;
+async function getJSON(u){var r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+function ghCands(){
+  var m=location.hostname.match(/^([^.]+)\.github\.io$/i);if(!m)return[];
+  var p=location.pathname.split("/").filter(Boolean);
+  if(p.length&&/\.[a-z0-9]+$/i.test(p[p.length-1]))p.pop();
+  var c=[{o:m[1],r:m[1]+".github.io",d:p}];
+  if(p.length)c.unshift({o:m[1],r:p[0],d:p.slice(1)});
+  return GHC?[GHC]:c;
+}
+async function listRaw(path){
+  if(MAN===undefined){try{MAN=await getJSON("wheel-manifest.json")}catch(e){MAN=null}}
+  if(MAN)return path?{files:(MAN.folders&&MAN.folders[path])||[],dirs:[]}:{files:MAN.files||[],dirs:Object.keys(MAN.folders||{})};
+  var cs=ghCands();
+  for(var i=0;i<cs.length;i++){
+    try{
+      var c=cs[i],j=await getJSON("https://api.github.com/repos/"+c.o+"/"+c.r+"/contents/"+c.d.concat(path?[path]:[]).join("/"));
+      if(Array.isArray(j)){GHC=c;return{
+        files:j.filter(function(x){return x.type==="file"&&/\.json$/i.test(x.name)}).map(function(x){return x.name}),
+        dirs:j.filter(function(x){return x.type==="dir"}).map(function(x){return x.name})}}
+    }catch(e){}
+  }
+  try{
+    var r=await fetch(path?path+"/":"./",{cache:"no-cache"});
+    if(r.ok){
+      var t=await r.text();
+      if(!/<title>[^<]*Randomizer Wheel/i.test(t)){
+        var hs=Array.from(t.matchAll(/href="([^"#?]+)"/gi)).map(function(x){try{return decodeURIComponent(x[1]).replace(/^\.\//,"")}catch(e){return x[1]}})
+          .filter(function(h){return h&&h[0]!=="."&&!/^(\/|[a-z]+:)/i.test(h)});
+        var files=hs.filter(function(h){return/\.json$/i.test(h)&&h.indexOf("/")<0});
+        var dirs=hs.filter(function(h){return/^[^\/]+\/$/.test(h)}).map(function(h){return h.slice(0,-1)});
+        if(files.length||dirs.length)return{files:files,dirs:dirs};
+      }
+    }
+  }catch(e){}
+  return{files:[],dirs:[]};
+}
+function listDir(p){return LC[p]||(LC[p]=listRaw(p))}
+async function loadFolder(path){
+  var d=await listDir(path),n=0;
+  for(var i=0;i<d.files.length;i++){
+    var f=d.files[i];
+    if(SKIP.test(f)||f[0]===".")continue;
+    var src=(path?path+"/":"")+f;
+    try{register(f,await getJSON(src.split("/").map(encodeURIComponent).join("/")),src);n++}
+    catch(err){msg(src+": "+err.message,1)}
+  }
+  return n;
+}
+async function scanBonus(){
+  var d=await listDir(""),box=$("bonuslist");box.innerHTML="";
+  var dirs=d.dirs.filter(function(x){return x[0]!=="."&&!/^(node_modules|assets|img|images|css|js|docs)$/i.test(x)});
+  $("bonus").style.display=dirs.length?"":"none";
+  function add(label,names){
+    var b=mk("button",null,label),st=mk("span","mute",""),r=mk("div","row");
+    b.onclick=async function(){
+      b.disabled=true;var n=0;
+      for(var i=0;i<names.length;i++)n+=await loadFolder(names[i]);
+      refresh();st.textContent=n+" file"+(n===1?"":"s")+" loaded";if(!n)b.disabled=false;
+    };
+    r.append(b,st);box.appendChild(r);
+  }
+  dirs.forEach(function(x){add("Load "+x,[x])});
+  if(dirs.length>1)add("Load all bonus packs",dirs);
+}
+function loadDemos(){
+  document.querySelectorAll('script[type="application/json"][data-file]').forEach(function(s){
+    var f=s.getAttribute("data-file");
+    try{register(f,JSON.parse(s.textContent))}catch(err){msg(f+": "+err.message,1)}
+  });
+}
+async function boot(){
+  var n=0;
+  try{n=await loadFolder("")}catch(e){}
+  if(!n){loadDemos();msg("No wheel files found next to this page, so the demo wheels were loaded.")}
+  refresh();scanBonus();
+}
+window.addEventListener("resize",size);size();boot();
+})();
+</script>
+</body>
+</html>

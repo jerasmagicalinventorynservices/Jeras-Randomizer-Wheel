@@ -26,7 +26,7 @@
             },
             {
               "type": "popup",
-              "text": "Naughty Naughty, and Oh So Sweet. Just like you, a Perfect Festive Treat~ \\n"
+              "text": "Naughty Naughty, and Oh So Sweet. Just like you, a Perfect Festive Treat~"
             }
           ]
         },
@@ -678,7 +678,10 @@
           "actions": [
             {
               "type": "remove",
-              "target": "Bimbo",
+              "target": [
+                "Bimbo",
+                "Personality"
+              ],
               "until": "next",
               "wheel": "Enslavers Base"
             },
@@ -686,6 +689,10 @@
               "type": "spin",
               "wheel": "Enslavers Base",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Bimbo "
             }
           ]
         },
@@ -704,6 +711,10 @@
               "type": "spin",
               "wheel": "Enslavers Base",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Corrupted "
             }
           ]
         },
@@ -722,6 +733,10 @@
               "type": "spin",
               "wheel": "Enslavers Base",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Goliath "
             }
           ]
         },
@@ -740,6 +755,10 @@
               "type": "spin",
               "wheel": "Enslavers Base",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Alpha "
             }
           ]
         },
@@ -758,6 +777,10 @@
               "type": "spin",
               "wheel": "Enslavers Base",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Silken "
             }
           ]
         },
@@ -782,6 +805,10 @@
               "type": "spin",
               "wheel": "Enslavers Base",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Festive "
             }
           ]
         },
@@ -794,6 +821,10 @@
               "type": "spin",
               "wheel": "Enslavers Base",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Mega "
             }
           ]
         }
@@ -844,6 +875,10 @@
               "type": "spin",
               "wheel": "Enslavers Suffix",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Bimbo "
             }
           ]
         },
@@ -862,6 +897,10 @@
               "type": "spin",
               "wheel": "Enslavers Suffix",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Corruption "
             }
           ]
         },
@@ -879,6 +918,10 @@
               "type": "spin",
               "wheel": "Enslavers Suffix",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Alpha "
             }
           ]
         },
@@ -902,6 +945,10 @@
               "type": "spin",
               "wheel": "Enslavers Suffix",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Mind "
             }
           ]
         },
@@ -923,6 +970,10 @@
               "type": "spin",
               "wheel": "Enslavers Suffix",
               "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Personality "
             }
           ]
         }
@@ -937,32 +988,98 @@
         {
           "label": "Enslaver",
           "weight": 1,
-          "color": "#e76f51"
+          "color": "#e76f51",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Plural",
+              "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Enslaver"
+            }
+          ]
         },
         {
           "label": "Bomb",
           "weight": 1,
-          "color": "#f4a261"
+          "color": "#f4a261",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Plural",
+              "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Bomb"
+            }
+          ]
         },
         {
           "label": "Pulsar",
           "weight": 1,
-          "color": "#e9c46a"
+          "color": "#e9c46a",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Plural",
+              "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Pulsar"
+            }
+          ]
         },
         {
           "label": "Popper",
           "weight": 1,
-          "color": "#2a9d8f"
+          "color": "#2a9d8f",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Plural",
+              "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Popper"
+            }
+          ]
         },
         {
           "label": "Ender",
           "weight": 1,
-          "color": "#4d908e"
+          "color": "#4d908e",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Plural",
+              "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Ender"
+            }
+          ]
         },
         {
           "label": "Drainer",
           "weight": 1,
-          "color": "#577590"
+          "color": "#577590",
+          "actions": [
+            {
+              "type": "spin",
+              "wheel": "Plural",
+              "count": 1
+            },
+            {
+              "type": "popup",
+              "text": "Drainer"
+            }
+          ]
         }
       ]
     },
@@ -1154,7 +1271,7 @@
         {
           "label": "Blonde",
           "weight": 1,
-          "color": "#e76f51",
+          "color": "#eab56c",
           "actions": [
             {
               "type": "popup",
@@ -1165,7 +1282,7 @@
         {
           "label": "Redhead",
           "weight": 1,
-          "color": "#f4a261",
+          "color": "#a04731",
           "actions": [
             {
               "type": "popup",
@@ -1176,7 +1293,7 @@
         {
           "label": "Brunette",
           "weight": 1,
-          "color": "#f4a261",
+          "color": "#603410",
           "actions": [
             {
               "type": "popup",
@@ -1187,22 +1304,11 @@
         {
           "label": "Noirette",
           "weight": 1,
-          "color": "#f4a261",
+          "color": "#1e0e01",
           "actions": [
             {
               "type": "popup",
               "text": "a Surprisingly-switchy Intense & Uninhibited Noirette Seductress"
-            }
-          ]
-        },
-        {
-          "label": "Temp",
-          "weight": 1,
-          "color": "#f4a261",
-          "actions": [
-            {
-              "type": "popup",
-              "text": "a "
             }
           ]
         }

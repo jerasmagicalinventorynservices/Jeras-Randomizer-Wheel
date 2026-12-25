@@ -38,7 +38,7 @@
           "actions": [
             {
               "type": "popup",
-              "text": "It's Nice and Sweet with a Festive Mood. And now, so are you."
+              "text": "*It's Nice and Sweet with a Festive Mood.* \\n And now, so are you."
             }
           ]
         }
@@ -121,7 +121,7 @@
         },
         {
           "label": "Character Break",
-          "weight": 1,
+          "weight": 0.5,
           "color": "#5775ff",
           "actions": [
             {
@@ -151,7 +151,7 @@
       "segments": [
         {
           "label": "Body Mod",
-          "weight": 1,
+          "weight": 2,
           "color": "#e76f51",
           "actions": [
             {
@@ -167,7 +167,7 @@
         },
         {
           "label": "Were",
-          "weight": 1,
+          "weight": 1.5,
           "color": "#f4a261",
           "actions": [
             {
@@ -184,7 +184,7 @@
         },
         {
           "label": "Body Swap",
-          "weight": 1,
+          "weight": 0.5,
           "color": "#e9c46a",
           "actions": [
             {
@@ -437,7 +437,7 @@
             },
             {
               "type": "popup",
-              "text": "The more you suck, the Naughtier you feel"
+              "text": "The more you suck, the Naughtier you feel \\n"
             }
           ]
         },
@@ -470,12 +470,12 @@
         },
         {
           "label": "Festive Season",
-          "weight": 1,
+          "weight": 0.1,
           "color": "#2a9d8f",
           "actions": [
             {
               "type": "popup",
-              "text": "Apparently this Bonbon makes you secrete a LOT of Festive Bomb Pheromones, as you've already attracted at least a dozen assorted Festive Bombs and there's no sign of them slowing down any time today"
+              "text": "Apparently this Bonbon makes you secrete a LOT of Festive Bomb Pheromones. \\n You've already attracted at least a dozen assorted Festive Bombs and there's no sign of them slowing down any time today"
             }
           ]
         }
@@ -490,7 +490,7 @@
       "segments": [
         {
           "label": "Person",
-          "weight": 1,
+          "weight": 0.1,
           "color": "#e76f51",
           "actions": [
             {
@@ -548,7 +548,7 @@
     {
       "name": "Enslaver Count",
       "spins": 1,
-      "duration": 0.5,
+      "duration": 1,
       "hidden": true,
       "repeat": 2,
       "divider": " ",
@@ -556,7 +556,7 @@
         {
           "label": "1",
           "weight": 1,
-          "color": "#e28a73",
+          "color": "#e95935",
           "actions": [
             {
               "type": "remove",
@@ -578,7 +578,7 @@
         {
           "label": "2",
           "weight": 1,
-          "color": "#0c3f6f",
+          "color": "#f0bb28",
           "actions": [
             {
               "type": "remove",
@@ -600,7 +600,7 @@
         {
           "label": "3",
           "weight": 1,
-          "color": "#2fca4e",
+          "color": "#2da800",
           "actions": [
             {
               "type": "remove",
@@ -622,7 +622,7 @@
         {
           "label": "4",
           "weight": 1,
-          "color": "#ae0a9d",
+          "color": "#09861e",
           "actions": [
             {
               "type": "remove",
@@ -644,7 +644,7 @@
         {
           "label": "5",
           "weight": 1,
-          "color": "#78b9e8",
+          "color": "#025f59",
           "actions": [
             {
               "type": "remove",
@@ -1069,7 +1069,7 @@
         },
         {
           "label": "Ender",
-          "weight": 1,
+          "weight": 0.1,
           "color": "#4d908e",
           "actions": [
             {
@@ -1110,7 +1110,7 @@
       "segments": [
         {
           "label": "Cat",
-          "weight": 1,
+          "weight": 1.5,
           "color": "#e76f51",
           "actions": [
             {
@@ -1122,7 +1122,7 @@
         },
         {
           "label": "Puppy",
-          "weight": 1,
+          "weight": 1.5,
           "color": "#f4a261",
           "actions": [
             {
@@ -1134,7 +1134,7 @@
         },
         {
           "label": "Wolf",
-          "weight": 1,
+          "weight": 2,
           "color": "#e9c46a",
           "actions": [
             {
@@ -1158,7 +1158,7 @@
         },
         {
           "label": "Hyena",
-          "weight": 1,
+          "weight": 2,
           "color": "#4d908e",
           "actions": [
             {
@@ -1390,7 +1390,7 @@
         {
           "label": "Boob Reduction",
           "weight": 1,
-          "color": "#01456f",
+          "color": "#a26510",
           "actions": [
             {
               "type": "spin",
@@ -1406,7 +1406,7 @@
         {
           "label": "Bimbo Lips",
           "weight": 1,
-          "color": "#e9c46a",
+          "color": "#cc3840",
           "actions": [
             {
               "type": "popup",
@@ -1426,7 +1426,7 @@
         {
           "label": "1 Cup",
           "weight": 1,
-          "color": "#f4a261",
+          "color": "#f58447",
           "actions": [
             {
               "type": "popup",
@@ -1437,7 +1437,7 @@
         {
           "label": "2 Cups",
           "weight": 1,
-          "color": "#2a9d8f",
+          "color": "#ea5606",
           "actions": [
             {
               "type": "popup",
@@ -1448,7 +1448,7 @@
         {
           "label": "2 Cups",
           "weight": 1,
-          "color": "#3d9d2a",
+          "color": "#f00060",
           "actions": [
             {
               "type": "popup",
@@ -1463,6 +1463,7 @@
       "spins": 1,
       "duration": 2,
       "hidden": true,
+      "wip": true,
       "repeat": 2,
       "segments": [
         {
@@ -1507,12 +1508,12 @@
         {
           "label": ".",
           "weight": 1,
-          "color": "#e76f51"
+          "color": "#ffffff"
         },
         {
           "label": "s",
           "weight": 1,
-          "color": "#f4a261",
+          "color": "#ffffff",
           "actions": [
             {
               "type": "popup",
@@ -1520,22 +1521,6 @@
               "divider": ""
             }
           ]
-        }
-      ]
-    },
-    {
-      "name": "Wheel 20",
-      "spins": 1,
-      "segments": [
-        {
-          "label": "Prize A",
-          "weight": 1,
-          "color": "#e76f51"
-        },
-        {
-          "label": "Prize B",
-          "weight": 1,
-          "color": "#f4a261"
         }
       ]
     }

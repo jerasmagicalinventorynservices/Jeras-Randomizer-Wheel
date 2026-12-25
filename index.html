@@ -51,6 +51,9 @@ details.grp{border-bottom:1px solid var(--line)}
 details.grp>summary{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;font-size:14px}
 details.grp ul{padding-left:14px}
 button.del{padding:2px 8px;font-size:13px;color:var(--mute)}
+#spd{display:flex;gap:6px;flex-wrap:wrap}
+#spd button{padding:4px 10px;font-size:14px}
+#spd button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 body.drag::after{content:"Drop wheel files to load them";position:fixed;inset:12px;border:3px dashed var(--acc);border-radius:16px;background:rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:30;pointer-events:none}
 </style>
 </head>
@@ -69,6 +72,7 @@ body.drag::after{content:"Drop wheel files to load them";position:fixed;inset:12
     <label id="nl" style="display:none">Spins <input type="number" id="n" min="1" max="50" value="1"></label>
     <button class="go" id="spin">SPIN</button>
   </div>
+  <div class="row"><span class="mute">Speed</span><span id="spd"></span></div>
   <div class="mute" id="status" style="margin-top:8px"></div>
 </section>
 
@@ -162,7 +166,7 @@ body.drag::after{content:"Drop wheel files to load them";position:fixed;inset:12
 <script>
 (function(){
 var PAL=["#e76f51","#f4a261","#e9c46a","#2a9d8f","#4d908e","#577590","#8e6bbf","#d6527a"];
-var list=[],rot=0,cur=null,frozen=null,busy=false,CAP=200,lines=[],sel=null,openG={};
+var list=[],rot=0,cur=null,frozen=null,speed=1,busy=false,CAP=200,lines=[],sel=null,openG={};
 var $=function(i){return document.getElementById(i)};
 var cv=$("cv"),ctx=cv.getContext("2d");
 
@@ -313,7 +317,7 @@ function animate(w,V,idx){
     var span=V.segs[idx].weight/V.total*T;
     var inner=off+span*(0.12+Math.random()*0.76);
     var R0=(((-Math.PI/2-inner)%T)+T)%T;
-    var dur=w.duration!=null?w.duration*1000:3600+Math.random()*800;
+    var dur=(w.duration!=null?w.duration*1000:3600+Math.random()*800)*speed;
     var from=rot,min=from+T*(Math.max(1,Math.min(5,dur/700))+Math.random());
     var to=min-(((min%T)+T)%T)+R0;
     if(to<min)to+=T;
@@ -383,7 +387,7 @@ async function chain(start,count){
     });
     queue.unshift.apply(queue,add);
     draw();renderLines(queue.length>0);
-    await sleep(w.pause!=null?w.pause*1000:(w.duration!=null?Math.min(850,w.duration*200):850));
+    await sleep(speed*(w.pause!=null?w.pause*1000:(w.duration!=null?Math.min(850,w.duration*200):850)));
   }
   return done;
 }
@@ -399,6 +403,12 @@ async function run(){
   busy=false;$("spin").disabled=false;
 }
 
+var SP={Instant:0,Fast:0.5,Normal:1,Slow:2};
+Object.keys(SP).forEach(function(k){
+  var b=mk("button",k==="Normal"?"on":null,k);
+  b.onclick=function(){speed=SP[k];Array.from($("spd").children).forEach(function(x){x.className=x===b?"on":""})};
+  $("spd").appendChild(b);
+});
 $("spin").onclick=run;
 $("start").onchange=function(){sel=list[$("start").value];syncN();if(!busy&&sel)show(sel)};
 $("copy").onclick=function(){

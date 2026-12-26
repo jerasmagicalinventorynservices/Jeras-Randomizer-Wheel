@@ -1,6 +1,14 @@
 {
   "name": "Festive Bonbons",
   "popupHeading": "Experience the Following:",
+  "theme": {
+    "bg": "#051900",
+    "card": "#003200",
+    "ink": "#e7f2dc",
+    "mute": "#846464",
+    "line": "#6e9664",
+    "acc": "#b5210b"
+  },
   "wheels": [
     {
       "name": "Festive Bonbons",
@@ -10,7 +18,7 @@
       "repeat": 6,
       "segments": [
         {
-          "label": "Naughty ",
+          "label": "Naughty",
           "weight": 1,
           "color": "#b5210b",
           "actions": [
@@ -27,7 +35,7 @@
             },
             {
               "type": "popup",
-              "text": "*Naughty Naughty, but Oh So Sweet. Just like you, a Perfect Festive Treat~* \\n Feel your mood growing more Festive as you become So Sweet & Sexy and So Very, Very Naughty.  \\n \\n"
+              "text": "*Naughty Naughty, but Oh So Sweet. Just like you, a Perfect Festive Treat~*\\nFeel your mood growing more Festive as you become So Sweet & Sexy and So Very, Very Naughty.\\n\\n"
             }
           ]
         },
@@ -38,7 +46,7 @@
           "actions": [
             {
               "type": "popup",
-              "text": "*It's Nice and Sweet with a Festive Mood.* \\n And now, so are you."
+              "text": "*It's Nice and Sweet with a Festive flair. And now, you are too*\\nFeel yourself becoming ~~-So **Good** & **Obedient**-~~ So **Nice** & **Sweet**,\\nAnd much more Festive."
             }
           ]
         }
@@ -65,7 +73,7 @@
         },
         {
           "label": "Mood Shift",
-          "weight": 2,
+          "weight": 1,
           "color": "#f4a261",
           "actions": [
             {
@@ -81,7 +89,7 @@
         },
         {
           "label": "Potions",
-          "weight": 2,
+          "weight": 1,
           "color": "#2a9d8f",
           "actions": [
             {
@@ -93,7 +101,7 @@
         },
         {
           "label": "Enslavers",
-          "weight": 0.5,
+          "weight": 1,
           "color": "#e9c46a",
           "actions": [
             {
@@ -218,7 +226,7 @@
       "segments": [
         {
           "label": "Sexy",
-          "weight": 2,
+          "weight": 1,
           "color": "#e76f51",
           "actions": [
             {
@@ -229,7 +237,7 @@
         },
         {
           "label": "Slutty",
-          "weight": 2,
+          "weight": 1,
           "color": "#f4a261",
           "actions": [
             {
@@ -240,7 +248,7 @@
         },
         {
           "label": "Excitable",
-          "weight": 2,
+          "weight": 1,
           "color": "#e9c46a",
           "actions": [
             {
@@ -251,7 +259,7 @@
         },
         {
           "label": "Horny",
-          "weight": 2,
+          "weight": 1,
           "color": "#2a9d8f",
           "actions": [
             {
@@ -273,7 +281,7 @@
         },
         {
           "label": "Puppet",
-          "weight": 0.5,
+          "weight": 1,
           "color": "#577590",
           "actions": [
             {
@@ -319,7 +327,7 @@
       "segments": [
         {
           "label": "Pink Lust",
-          "weight": 3,
+          "weight": 1,
           "color": "#e76f51",
           "actions": [
             {
@@ -352,7 +360,7 @@
         },
         {
           "label": "White Fog",
-          "weight": 2,
+          "weight": 1,
           "color": "#2a9d8f",
           "actions": [
             {
@@ -363,7 +371,7 @@
         },
         {
           "label": "Festive Bonbon",
-          "weight": 0.5,
+          "weight": 1,
           "color": "#4d908e",
           "actions": [
             {
@@ -379,7 +387,7 @@
         },
         {
           "label": "Edge X",
-          "weight": 2,
+          "weight": 1,
           "color": "#577590",
           "actions": [
             {
@@ -390,7 +398,7 @@
         },
         {
           "label": "Edge X Extreme",
-          "weight": 0.1,
+          "weight": 1,
           "color": "#577590",
           "actions": [
             {
@@ -527,7 +535,7 @@
         },
         {
           "label": "Problematic",
-          "weight": 2,
+          "weight": 1,
           "color": "#e9c46a",
           "actions": [
             {
@@ -555,7 +563,7 @@
       "segments": [
         {
           "label": "1",
-          "weight": 3,
+          "weight": 1,
           "color": "#e95935",
           "actions": [
             {
@@ -577,7 +585,7 @@
         },
         {
           "label": "2",
-          "weight": 2,
+          "weight": 1,
           "color": "#f0bb28",
           "actions": [
             {
@@ -599,7 +607,7 @@
         },
         {
           "label": "3",
-          "weight": 2,
+          "weight": 1,
           "color": "#2da800",
           "actions": [
             {
@@ -1191,6 +1199,50 @@
       "repeat": 2,
       "segments": [
         {
+          "label": "Kira",
+          "weight": 1,
+          "color": "#e76f51",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "@kirathewarrior1999"
+            }
+          ]
+        },
+        {
+          "label": "Hitomi",
+          "weight": 1,
+          "color": "#f4a261",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "@hitomimarie"
+            }
+          ]
+        },
+        {
+          "label": "Kayjay",
+          "weight": 1,
+          "color": "#e9c46a",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "@kayjaythebaybay"
+            }
+          ]
+        },
+        {
+          "label": "Anna",
+          "weight": 1,
+          "color": "#2a9d8f",
+          "actions": [
+            {
+              "type": "popup",
+              "text": "@annaroserebooted2"
+            }
+          ]
+        },
+        {
           "label": "Alpha",
           "weight": 1,
           "color": "#4d908e",
@@ -1230,7 +1282,7 @@
       "spins": 1,
       "duration": 2,
       "hidden": true,
-      "repeat": 3,
+      "repeat": 2,
       "segments": [
         {
           "label": "Stripper",
@@ -1245,7 +1297,7 @@
         },
         {
           "label": "Bimbo",
-          "weight": 4,
+          "weight": 1,
           "color": "#ff00c8",
           "actions": [
             {
@@ -1329,7 +1381,7 @@
       "segments": [
         {
           "label": "Boob Growth",
-          "weight": 2.5,
+          "weight": 1,
           "color": "#e854a3",
           "actions": [
             {
@@ -1361,7 +1413,7 @@
         },
         {
           "label": "Bimbo Lips",
-          "weight": 1.5,
+          "weight": 1,
           "color": "#cc3840",
           "actions": [
             {

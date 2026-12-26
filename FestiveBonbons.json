@@ -35,7 +35,7 @@
             },
             {
               "type": "popup",
-              "text": "*Naughty Naughty, but Oh So Sweet. Just like you, a Perfect Festive Treat~*\\nFeel your mood growing more Festive as you become So Sweet & Sexy and So Very, Very Naughty.\\n\\n"
+              "text": "Eating the bonbon, the chocolate tasting delicious as it melts on your tongue~\\n\\n*Naughty Naughty, but Oh So Sweet. Just like you, a Perfect Festive Treat~*\\nFeel your mood growing more Festive as you become So Sweet & Sexy and So Very, Very Naughty.\\n\\n"
             }
           ]
         },
@@ -46,7 +46,7 @@
           "actions": [
             {
               "type": "popup",
-              "text": "*It's Nice and Sweet with a Festive flair. And now, you are too*\\nFeel yourself becoming ~~-So **Good** & **Obedient**-~~ So **Nice** & **Sweet**,\\nAnd much more Festive."
+              "text": "Eating the bonbon, the chocolate tasting delicious as it melts on your tongue~\\n\\n*It's Nice and Sweet with a Festive flair. And now, you are too*\\nFeel yourself becoming ~~-So **Good** & **Obedient**-~~ So **Nice** & **Sweet**,\\nAnd much more Festive."
             }
           ]
         }
@@ -357,7 +357,7 @@
       "segments": [
         {
           "label": "Pink Lust",
-          "weight": 1,
+          "weight": 2,
           "color": "#e76f51",
           "actions": [
             {
@@ -379,7 +379,7 @@
         },
         {
           "label": "Mindless Midnight",
-          "weight": 1,
+          "weight": 2,
           "color": "#e9c46a",
           "actions": [
             {
@@ -390,7 +390,7 @@
         },
         {
           "label": "White Fog",
-          "weight": 1,
+          "weight": 2,
           "color": "#2a9d8f",
           "actions": [
             {
@@ -411,13 +411,13 @@
             },
             {
               "type": "popup",
-              "text": "The Gift that keeps on giving.\\nTwice as Festive, Twice as Sweet. \\nMaking you a Perfect Holiday Treat \\n\\n"
+              "text": "*The Gift that keeps on giving.\\nTwice as Festive, Twice as Sweet. \\nMaking you a Perfect Holiday Treat*\\nInside the bonbon was... Another bonbon! \\n\\n"
             }
           ]
         },
         {
           "label": "Edge X",
-          "weight": 1,
+          "weight": 2,
           "color": "#577590",
           "actions": [
             {

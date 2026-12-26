@@ -31,7 +31,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 input[type=number]{width:74px}
 label{color:var(--mute);font-size:14px}
 h2{font-size:15px;margin:0 0 8px}
-#line{min-height:52px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;word-break:break-word;font-size:17px}
+#line{max-height:min(50vh,420px);overflow-y:auto;min-height:52px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;word-break:break-word;font-size:17px}
 #line div+div{margin-top:6px}
 #line .r{color:hsl(var(--h) var(--s) var(--cl));font-weight:600}
 #line .cur{opacity:.55}
@@ -69,7 +69,7 @@ body.drag::after{content:"Drop wheel files to load them";position:fixed;inset:12
   <p class="wname" id="wname">–</p>
   <div class="row">
     <select id="start" aria-label="Starting wheel"></select>
-    <label id="nl" style="display:none">Spins <input type="number" id="n" min="1" max="50" value="1"></label>
+    <label id="nl" style="display:none">Spins <input type="number" id="n" min="1" max="500" value="1"></label>
     <button class="go" id="spin">SPIN</button>
   </div>
   <div class="row"><span class="mute">Speed</span><span id="spd"></span></div>
@@ -166,7 +166,7 @@ body.drag::after{content:"Drop wheel files to load them";position:fixed;inset:12
 <script>
 (function(){
 var PAL=["#e76f51","#f4a261","#e9c46a","#2a9d8f","#4d908e","#577590","#8e6bbf","#d6527a"];
-var list=[],rot=0,cur=null,frozen=null,speed=1,busy=false,CAP=200,lines=[],sel=null,openG={};
+var list=[],rot=0,cur=null,frozen=null,speed=1,busy=false,CAP=200,CAPU=500,lines=[],sel=null,openG={};
 var $=function(i){return document.getElementById(i)};
 var DEV=/(^|[?&#])dev\b/.test(location.search+location.hash);
 var cv=$("cv"),ctx=cv.getContext("2d");
@@ -344,7 +344,7 @@ function animate(w,V,idx){
     })(t0);
   });
 }
-var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var sleep=function(ms){return ms>0?new Promise(function(r){setTimeout(r,ms)}):Promise.resolve()};
 function has(t,m,from){var j=t.indexOf(m,from);while(j>-1){if(j>0&&!/\s/.test(t[j-1]))return true;j=t.indexOf(m,j+m.length)}return false}
 function md(el,t){
   el.textContent="";
@@ -377,19 +377,28 @@ function popup(t,h){return new Promise(function(res){
   window.onkeydown=function(e){if(e.key==="Escape")done()};
 })}
 
-function renderLines(extra){
-  var el=$("line");el.innerHTML="";
-  lines.forEach(function(L,li){
-    var d=document.createElement("div");
-    if(lines.length>1){var n=document.createElement("b");n.className="mute";n.textContent=(li+1)+". ";d.appendChild(n)}
-    L.forEach(function(r,i){
-      if(i)d.appendChild(document.createTextNode(r.div!=null?r.div:", "));
-      var s=document.createElement("span");s.textContent=r.label;s.className="r";
-      s.style.cssText="--h:"+Math.round(r.hu||0)+";--s:72%";d.appendChild(s);
-    });
-    if(extra&&li===lines.length-1){var c=document.createElement("span");c.className="cur";c.textContent=L.length?", …":"…";d.appendChild(c)}
-    el.appendChild(d);
+var numbered=false;
+function lineEl(L,li,nm,extra){
+  var d=document.createElement("div");
+  if(nm){var n=document.createElement("b");n.className="mute";n.textContent=(li+1)+". ";d.appendChild(n)}
+  L.forEach(function(r,i){
+    if(i)d.appendChild(document.createTextNode(r.div!=null?r.div:", "));
+    var s=document.createElement("span");s.textContent=r.label;s.className="r";
+    s.style.cssText="--h:"+Math.round(r.hu||0)+";--s:72%";d.appendChild(s);
   });
+  if(extra){var c=document.createElement("span");c.className="cur";c.textContent=L.length?", …":"…";d.appendChild(c)}
+  return d;
+}
+function renderLines(extra){
+  var el=$("line"),n=lines.length,nm=n>1;
+  if(!n){el.innerHTML="";numbered=false;return}
+  var atB=el.scrollHeight-el.scrollTop-el.clientHeight<40;
+  if(nm!==numbered){el.innerHTML="";numbered=nm}
+  while(el.children.length>n)el.removeChild(el.lastChild);
+  for(var i=el.children.length;i<n-1;i++)el.appendChild(lineEl(lines[i],i,nm,false));
+  var d=lineEl(lines[n-1],n-1,nm,extra);
+  if(el.children.length===n)el.replaceChild(d,el.lastChild);else el.appendChild(d);
+  if(atB)el.scrollTop=el.scrollHeight;
 }
 
 async function chain(start,count){
@@ -475,6 +484,7 @@ async function chain(start,count){
     queue.unshift.apply(queue,add);
     draw();renderLines(queue.length>0);
     await sleep(speed*(w.pause!=null?w.pause*1000:(w.duration!=null?Math.min(850,w.duration*200):850)));
+    if(done%20===0)await new Promise(function(r){setTimeout(r,0)});
   }
   return done;
 }
@@ -484,7 +494,7 @@ async function run(){
   busy=true;$("spin").disabled=true;$("msgs").innerHTML="";lines=[];
   list.forEach(function(w){w.hidden=[]});
   var start=list[$("start").value],total=0;
-  var groups=start.userSpins?Math.max(1,Math.min(50,parseInt($("n").value)||1)):1;
+  var groups=start.userSpins?Math.max(1,Math.min(CAPU,parseInt($("n").value)||1)):1;
   for(var g=0;g<groups;g++)total+=await chain(start,start.userSpins?1:start.spins);
   renderLines(false);
   $("status").textContent="Done · "+total+" spin"+(total===1?"":"s");
@@ -497,10 +507,12 @@ Object.keys(SP).forEach(function(k){
   b.onclick=function(){speed=SP[k];Array.from($("spd").children).forEach(function(x){x.className=x===b?"on":""})};
   $("spd").appendChild(b);
 });
+$("n").oninput=function(){var v=parseInt(this.value);if(v>CAPU)this.value=CAPU};
+$("n").onchange=function(){var v=parseInt(this.value);this.value=!(v>=1)?1:Math.min(v,CAPU)};
 $("spin").onclick=run;
 $("start").onchange=function(){sel=list[$("start").value];applyTheme(sel);syncN();if(!busy&&sel)show(sel)};
 $("copy").onclick=function(){
-  var t=lines.map(function(L){return L.map(function(r,i){return(i?(r.div!=null?r.div:", "):"")+r.label}).join("")}).join("\n");
+  var t=lines.map(function(L,li){return(lines.length>1?(li+1)+". ":"")+L.map(function(r,i){return(i?(r.div!=null?r.div:", "):"")+r.label}).join("")}).join("\n");
   try{navigator.clipboard.writeText(t).then(function(){$("copy").textContent="Copied"},function(){});}catch(e){}
   setTimeout(function(){$("copy").textContent="Copy results"},1200);
 };
